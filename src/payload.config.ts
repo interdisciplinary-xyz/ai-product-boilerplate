@@ -18,6 +18,8 @@ const trustedOrigins = process.env.SITE_URL ? [process.env.SITE_URL] : [];
 
 export default buildConfig({
   admin: {
+    // Gravatar would get a hash of every operator's email.
+    avatar: 'default',
     importMap: { baseDir: dirname },
     meta: { titleSuffix: ` · ${PRODUCT.name}` },
     user: Users.slug,
