@@ -14,6 +14,14 @@ describe('scrub', () => {
     expect(scrub(text)).not.toContain(secret);
   });
 
+  it('stays fast on text made to be slow', () => {
+    const started = performance.now();
+    for (const text of ['a', 'mongodb://a', 'eyJ', 'sk-', 'Bearer ']) {
+      scrub(text.repeat(50_000));
+    }
+    expect(performance.now() - started).toBeLessThan(500);
+  });
+
   it('leaves an ordinary message alone', () => {
     expect(scrub('Timed out after 5000 ms')).toBe('Timed out after 5000 ms');
   });
