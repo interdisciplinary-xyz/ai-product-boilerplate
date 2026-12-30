@@ -1,0 +1,19 @@
+node_modules
+.next
+out
+coverage
+playwright-report
+test-results
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.vercel
+
+# Secrets: only the example is ever committed.
+.env
+.env.*
+!.env.example
+
+.claude/settings.local.json
+.claude/worktrees
+.claude/agent-memory-local

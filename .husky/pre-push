@@ -1,0 +1,3 @@
+# The local gate. It needs no database and no network, so it stays fast enough that nobody
+# reaches for --no-verify. The build and e2e run in CI and in the verify-change skill.
+pnpm gate

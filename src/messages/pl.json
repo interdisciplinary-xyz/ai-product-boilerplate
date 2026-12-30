@@ -1,0 +1,70 @@
+{
+  "account": {
+    "budgetLabel": "Użycie AI w tym miesiącu",
+    "budgetValue": "{spent} z {limit}",
+    "deleteConfirm": "Usuń moje konto",
+    "deleteIntro": "Usuniesz konto i wszystko, co w nim jest. Tego nie da się cofnąć.",
+    "deleteTitle": "Usuwanie konta",
+    "email": "E-mail",
+    "name": "Imię",
+    "password": "Hasło",
+    "passwordHint": "Co najmniej 10 znaków.",
+    "signIn": "Zaloguj się",
+    "signInTitle": "Logowanie",
+    "signOut": "Wyloguj się",
+    "signUp": "Załóż konto",
+    "signUpTitle": "Załóż konto",
+    "title": "Konto",
+    "toSignIn": "Mam już konto",
+    "toSignUp": "Załóż konto"
+  },
+  "briefs": {
+    "audience": "Odbiorcy",
+    "create": "Nowy brief",
+    "delete": "Usuń brief",
+    "empty": "Nie masz jeszcze briefów. Wklej luźne notatki, a pierwszy pojawi się tutaj.",
+    "generate": "Napisz brief",
+    "generating": "Piszę brief. To może potrwać minutę.",
+    "goals": "Cele",
+    "loadMore": "Pokaż starsze briefy",
+    "newIntro": "Wklej to, co masz: notatki z rozmowy, czat, pół myśli. Dostaniesz uporządkowany brief w języku notatek.",
+    "newTitle": "Nowy brief",
+    "nextSteps": "Następne kroki",
+    "notes": "Twoje notatki",
+    "notesHint": "Od 20 do 8000 znaków.",
+    "openQuestions": "Otwarte pytania",
+    "problem": "Problem",
+    "risks": "Ryzyka",
+    "title": "Briefy"
+  },
+  "errors": {
+    "AI_BUDGET_SPENT": "Budżet AI na ten miesiąc jest wykorzystany. Odnowi się pierwszego dnia miesiąca.",
+    "BAD_CREDENTIALS": "Ten e-mail i hasło nie pasują do żadnego konta.",
+    "EMAIL_TAKEN": "Konto z tym adresem już istnieje. Zaloguj się.",
+    "FAILED": "Nie udało się. Nic nie zostało zapisane. Spróbuj ponownie za chwilę.",
+    "INVALID_INPUT": "Popraw zaznaczone pole i spróbuj ponownie.",
+    "NOT_FOUND": "Tego już tu nie ma.",
+    "RATE_LIMITED": "Za dużo prób. Odczekaj kilka minut i spróbuj ponownie.",
+    "SIGNED_OUT": "Sesja wygasła. Zaloguj się ponownie."
+  },
+  "home": {
+    "cta": "Napisz brief",
+    "intro": "Wklej notatki z rozmowy albo pół myśli. Dostaniesz problem, odbiorców, cele i pytania, na które nikt jeszcze nie odpowiedział.",
+    "title": "Z luźnych notatek powstaje jasny brief"
+  },
+  "nav": {
+    "account": "Konto",
+    "briefs": "Briefy",
+    "language": "Język",
+    "main": "Główna",
+    "skip": "Przejdź do treści"
+  },
+  "system": {
+    "errorIntro": "Strona się nie wczytała. Problem został zapisany.",
+    "errorTitle": "Coś poszło nie tak",
+    "home": "Przejdź na stronę główną",
+    "notFoundIntro": "Link może być nieaktualny albo strona została usunięta.",
+    "notFoundTitle": "Nie ma takiej strony",
+    "retry": "Spróbuj ponownie"
+  }
+}

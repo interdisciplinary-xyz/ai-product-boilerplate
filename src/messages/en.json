@@ -1,0 +1,70 @@
+{
+  "account": {
+    "budgetLabel": "AI use this month",
+    "budgetValue": "{spent} of {limit}",
+    "deleteConfirm": "Delete my account",
+    "deleteIntro": "This deletes your account and everything in it. It cannot be undone.",
+    "deleteTitle": "Delete account",
+    "email": "Email",
+    "name": "Name",
+    "password": "Password",
+    "passwordHint": "At least 10 characters.",
+    "signIn": "Sign in",
+    "signInTitle": "Sign in",
+    "signOut": "Sign out",
+    "signUp": "Create account",
+    "signUpTitle": "Create your account",
+    "title": "Account",
+    "toSignIn": "I already have an account",
+    "toSignUp": "Create an account"
+  },
+  "briefs": {
+    "audience": "Audience",
+    "create": "New brief",
+    "delete": "Delete brief",
+    "empty": "No briefs yet. Paste some rough notes and the first one appears here.",
+    "generate": "Write the brief",
+    "generating": "Writing the brief. This can take a minute.",
+    "goals": "Goals",
+    "loadMore": "Show older briefs",
+    "newIntro": "Paste what you have: call notes, a chat, half a thought. You get a structured brief back, in the language of your notes.",
+    "newTitle": "New brief",
+    "nextSteps": "Next steps",
+    "notes": "Your notes",
+    "notesHint": "Between 20 and 8,000 characters.",
+    "openQuestions": "Open questions",
+    "problem": "Problem",
+    "risks": "Risks",
+    "title": "Briefs"
+  },
+  "errors": {
+    "AI_BUDGET_SPENT": "Your AI budget for this month is used up. It resets on the first.",
+    "BAD_CREDENTIALS": "That email and password do not match an account.",
+    "EMAIL_TAKEN": "There is already an account with this email. Sign in instead.",
+    "FAILED": "That did not work. Nothing was saved. Try again in a moment.",
+    "INVALID_INPUT": "Check the marked field and try again.",
+    "NOT_FOUND": "That is no longer here.",
+    "RATE_LIMITED": "Too many attempts. Wait a few minutes and try again.",
+    "SIGNED_OUT": "Your session has ended. Sign in again."
+  },
+  "home": {
+    "cta": "Write a brief",
+    "intro": "Paste call notes or half a thought. Get the problem, the audience, the goals and the questions nobody has answered yet.",
+    "title": "Rough notes in, a clear brief out"
+  },
+  "nav": {
+    "account": "Account",
+    "briefs": "Briefs",
+    "language": "Language",
+    "main": "Main",
+    "skip": "Skip to content"
+  },
+  "system": {
+    "errorIntro": "The page did not load. The problem has been logged.",
+    "errorTitle": "Something went wrong",
+    "home": "Go to the start page",
+    "notFoundIntro": "The link may be old, or the page may have been deleted.",
+    "notFoundTitle": "Page not found",
+    "retry": "Try again"
+  }
+}

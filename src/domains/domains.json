@@ -1,0 +1,6 @@
+{
+  "ui": [],
+  "account": ["ui"],
+  "briefs": ["ui"],
+  "shell": ["ui"]
+}

@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+/* The product's look. Components use these names and never a raw colour. */
+:root {
+  color-scheme: light dark;
+  --surface: light-dark(#ffffff, #14161a);
+  --ink: light-dark(#16181d, #eceef1);
+  --muted: light-dark(#5a606b, #a3a9b4);
+  --line: light-dark(#dfe2e6, #30343c);
+  --field: light-dark(#858c98, #767d89);
+  --accent: light-dark(#b8330f, #ff8a63);
+  --accent-strong: light-dark(#94280b, #ffa587);
+  --on-accent: light-dark(#ffffff, #1b0d08);
+  --danger: light-dark(#a3123a, #ff8fa8);
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-product), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-surface font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
