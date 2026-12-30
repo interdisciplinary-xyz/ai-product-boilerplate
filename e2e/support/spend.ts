@@ -14,7 +14,10 @@ export const spend = async (email: string, usd: number): Promise<void> => {
     await client
       .db()
       .collection<{ _id: string }>('counters')
-      .insertOne({ _id: `ai:${user._id}:${month}`, value: usd * 1e6 } as {
+      .insertOne({
+        _id: `ai:${user._id.toString()}:${month}`,
+        value: usd * 1e6,
+      } as {
         _id: string;
       });
   } finally {

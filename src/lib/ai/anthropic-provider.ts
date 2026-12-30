@@ -37,7 +37,7 @@ export const anthropicProvider = (model: string): AiProvider => ({
     const { usage } = message;
     const attempts = (usage.iterations ?? []).flatMap((attempt) =>
       'model' in attempt && attempt.model
-        ? [{ ...attempt, model: attempt.model as string }]
+        ? [{ ...attempt, model: attempt.model }]
         : []
     );
     const billed =

@@ -28,7 +28,7 @@ export const currentUser = cache(async (): Promise<SessionUser | null> => {
     return user
       ? {
           email: user.email,
-          id: String(user.id),
+          id: user.id,
           name: user.name,
           operator: user.operator === true,
         }

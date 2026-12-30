@@ -28,9 +28,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Without it Turbopack can pick a sibling checkout as the workspace root.
   turbopack: { root: import.meta.dirname },
-  async headers() {
-    return [{ source: '/(.*)', headers: securityHeaders }];
-  },
+  headers: () =>
+    Promise.resolve([{ source: '/(.*)', headers: securityHeaders }]),
 };
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');

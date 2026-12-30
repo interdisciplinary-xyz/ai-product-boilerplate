@@ -240,14 +240,14 @@ export function parseShell(line) {
   for (const [n, command] of commands.entries()) {
     let w = command;
     if (['export', 'declare', 'typeset', 'readonly'].includes(w[0])) {
-      assignments.push(...w.slice(1).filter((x) => /^[A-Za-z_]\w*=/.test(x)));
+      assignments.push(...w.slice(1).filter((x) => /^[A-Z_]\w*=/i.test(x)));
     }
     for (;;) {
       while (
         w.length &&
-        (/^[A-Za-z_]\w*=/.test(w[0]) || UNWRAP_KEYWORDS.has(w[0]))
+        (/^[A-Z_]\w*=/i.test(w[0]) || UNWRAP_KEYWORDS.has(w[0]))
       ) {
-        if (/^[A-Za-z_]\w*=/.test(w[0])) {
+        if (/^[A-Z_]\w*=/i.test(w[0])) {
           assignments.push(w[0]); // `HUSKY=0 git commit` still matters to the no-verify rule
         }
         w = w.slice(1);
@@ -282,7 +282,7 @@ export function parseShell(line) {
     }
     const shell = /^(?:.*\/)?(?:ba|z|da)?sh$/.test(w[0]);
     const cFlag = shell
-      ? w.findIndex((x, k) => k > 0 && /^-[a-z]*c[a-z]*$/.test(x))
+      ? w.findIndex((x, k) => k > 0 && /^-[abd-z]*c[a-z]*$/.test(x))
       : -1;
     const inner =
       cFlag > 0 && w[cFlag + 1] !== undefined

@@ -37,7 +37,7 @@ const AccountPage = async () => {
         {facts.map(([label, value]) => (
           <div className='contents' key={label}>
             <dt className='text-muted'>{label}</dt>
-            <dd className='break-words'>{value}</dd>
+            <dd className='wrap-break-word'>{value}</dd>
           </div>
         ))}
       </dl>

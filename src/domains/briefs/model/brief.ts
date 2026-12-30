@@ -6,6 +6,8 @@ export const createBriefSchema = z.object({
   notes: z.string().trim().min(NOTES.min).max(NOTES.max),
 });
 
+export const deleteBriefSchema = z.object({ id: z.string() });
+
 /** What the model must answer. The descriptions are part of the prompt. */
 export const briefContentSchema = z.object({
   title: z.string().describe('A specific title of at most ten words'),
@@ -28,7 +30,7 @@ export const briefContentSchema = z.object({
 
 export type BriefContent = z.infer<typeof briefContentSchema>;
 
-export type BriefSummary = {
+type BriefSummary = {
   createdAt: string;
   id: string;
   summary: string;

@@ -6,9 +6,10 @@ import ts from 'typescript';
 import { sourceFiles } from '../lib/source-files.mjs';
 
 const DOMAIN = /^src\/domains\/([^/]+)\//;
-/** Folders whose files run only on the server. */
-const SERVER_FOLDER = /^src\/domains\/[^/]+\/(actions|data|graphql)\//;
-const isTest = (file) => file.includes('.test.');
+/** Files that run only on the server. */
+const SERVER_FILE =
+  /^src\/domains\/[^/]+\/(?:(?:actions|data|graphql)\/|server\.ts$)/;
+const COMPONENT = /^(src\/domains\/[^/]+\/components\/([^/]+))\/\2\.tsx$/;
 
 /** `@/x` and relative specifiers as a path from the root. Null for a package. */
 const resolveImport = (file, specifier) => {
@@ -47,83 +48,94 @@ const findCycle = (graph) => {
   return null;
 };
 
+const declarationProblems = (allowed, files) => {
+  const present = new Set(
+    files.flatMap((file) => DOMAIN.exec(file)?.[1] ?? [])
+  );
+  const hasEntry = (name) =>
+    files.includes(`src/domains/${name}/index.ts`) ||
+    files.includes(`src/domains/${name}/server.ts`);
+  const cycle = findCycle(allowed);
+  return [
+    ...(cycle ? [`domains.json has a cycle: ${cycle.join(' → ')}`] : []),
+    ...[...present]
+      .filter((name) => !allowed[name])
+      .map((name) => `src/domains/${name} is not declared in domains.json`),
+    ...[...present]
+      .filter((name) => !hasEntry(name))
+      .map((name) => `src/domains/${name} has no index.ts or server.ts`),
+    ...Object.keys(allowed)
+      .filter((name) => !present.has(name))
+      .map((name) => `domains.json declares ${name}, which does not exist`),
+  ];
+};
+
+const importProblem = (allowed, file, specifier) => {
+  const own = DOMAIN.exec(file)?.[1];
+  const target = resolveImport(file, specifier);
+  const domain = target && DOMAIN.exec(`${target}/`)?.[1];
+  if (!domain) {
+    return null;
+  }
+  if (domain === own) {
+    return specifier.startsWith('@/')
+      ? 'import its own domain by relative path'
+      : null;
+  }
+  if (/^src\/(?:lib|payload|config|i18n)\//.test(file)) {
+    return `shared code imports the domain ${domain}`;
+  }
+  if (!/^src\/domains\/[^/]+(?:\/server)?$/.test(target)) {
+    return `reaches inside ${domain}; import @/domains/${domain} or /server`;
+  }
+  return own && !allowed[own]?.includes(domain)
+    ? `${own} may not import ${domain}`
+    : null;
+};
+
+const shapeProblems = (file, files, specifiers) => {
+  const problems = [];
+  if (
+    SERVER_FILE.test(file) &&
+    !specifiers.includes('server-only') &&
+    !file.includes('.test.')
+  ) {
+    problems.push(`${file}: runs on the server, so it imports 'server-only'`);
+  }
+  const folder = COMPONENT.exec(file)?.[1];
+  if (folder && !files.includes(`${folder}/index.ts`)) {
+    problems.push(`${folder} has no index.ts`);
+  }
+  if (/^src\/domains\/[^/]+\/(?:components\/)?[^/]+\.tsx$/.test(file)) {
+    problems.push(`${file}: a component lives in components/<name>/<name>.tsx`);
+  }
+  return problems;
+};
+
 /**
  * Every way the code under `root` breaks docs/engineering/architecture.md.
  * @param {string} root
  * @returns {string[]}
  */
 export const auditDomains = (root) => {
-  const problems = [];
   const allowed = JSON.parse(
     readFileSync(path.join(root, 'src/domains/domains.json'), 'utf8')
   );
-  const cycle = findCycle(allowed);
-  if (cycle) {
-    problems.push(`domains.json has a cycle: ${cycle.join(' → ')}`);
-  }
-
-  const files = sourceFiles(root, 'src', /\.(ts|tsx)$/);
-  const present = new Set(
-    files.flatMap((file) => DOMAIN.exec(file)?.[1] ?? [])
-  );
-  for (const name of present) {
-    if (!allowed[name]) {
-      problems.push(`src/domains/${name} is not declared in domains.json`);
-    }
-    if (!files.includes(`src/domains/${name}/index.ts`)) {
-      problems.push(`src/domains/${name} has no index.ts`);
-    }
-  }
-  for (const name of Object.keys(allowed)) {
-    if (!present.has(name)) {
-      problems.push(`domains.json declares ${name}, which does not exist`);
-    }
-  }
-
-  for (const file of files) {
-    const text = readFileSync(path.join(root, file), 'utf8');
-    const own = DOMAIN.exec(file)?.[1];
-    const { importedFiles } = ts.preProcessFile(text, true, true);
-    const specifiers = importedFiles.map(({ fileName }) => fileName);
-
-    for (const specifier of specifiers) {
-      const target = resolveImport(file, specifier);
-      const domain = target && DOMAIN.exec(`${target}/`)?.[1];
-      if (!domain || domain === own) {
-        if (domain && specifier.startsWith('@/')) {
-          problems.push(`${file}: import its own domain by relative path`);
-        }
-        continue;
-      }
-      if (/^src\/(lib|payload|config|i18n)\//.test(file)) {
-        problems.push(`${file}: shared code imports the domain ${domain}`);
-      } else if (!/^src\/domains\/[^/]+(\/server)?$/.test(target)) {
-        problems.push(
-          `${file}: reaches inside ${domain}; import @/domains/${domain} or /server`
-        );
-      } else if (own && !allowed[own]?.includes(domain)) {
-        problems.push(`${file}: ${own} may not import ${domain}`);
-      }
-    }
-
-    const isServerOnly = specifiers.includes('server-only');
-    const mustBe =
-      SERVER_FOLDER.test(file) ||
-      /^src\/domains\/[^/]+\/server\.ts$/.test(file);
-    if (mustBe && !isServerOnly && !isTest(file)) {
-      problems.push(`${file}: runs on the server, so it imports 'server-only'`);
-    }
-
-    const component = /^(src\/domains\/[^/]+\/components\/([^/]+))\/\2\.tsx$/;
-    const match = component.exec(file);
-    if (match && !files.includes(`${match[1]}/index.ts`)) {
-      problems.push(`${match[1]} has no index.ts`);
-    }
-    if (/^src\/domains\/[^/]+\/(components\/)?[^/]+\.tsx$/.test(file)) {
-      problems.push(
-        `${file}: a component lives in components/<name>/<name>.tsx`
-      );
-    }
-  }
-  return problems;
+  const files = sourceFiles(root, 'src', /\.(?:ts|tsx)$/);
+  return [
+    ...declarationProblems(allowed, files),
+    ...files.flatMap((file) => {
+      const text = readFileSync(path.join(root, file), 'utf8');
+      const specifiers = ts
+        .preProcessFile(text, true, true)
+        .importedFiles.map(({ fileName }) => fileName);
+      return [
+        ...specifiers
+          .map((specifier) => importProblem(allowed, file, specifier))
+          .filter(Boolean)
+          .map((problem) => `${file}: ${problem}`),
+        ...shapeProblems(file, files, specifiers),
+      ];
+    }),
+  ];
 };

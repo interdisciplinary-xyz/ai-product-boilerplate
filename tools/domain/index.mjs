@@ -28,9 +28,10 @@ try {
       values.single ?? plural.replace(/s$/, '')
     );
     const code = files.filter((file) => /\.tsx?$/.test(file));
+    // First: the lint rules read types, and the new collection has none yet.
+    run('generate:types');
     run('exec', 'eslint', '--fix', ...code);
     run('exec', 'prettier', '--write', '--log-level', 'warn', ...files);
-    run('generate:types');
     console.log(
       `\n${plural} works: open /${plural}. Now give it real fields, then run \`pnpm gate\`.\nTranslate its name in src/messages/pl.json.`
     );

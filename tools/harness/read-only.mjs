@@ -1,7 +1,7 @@
 import { parseShell } from './shell-words.mjs';
 
 const PROGRAMS = new Set(
-  'basename cat cd comm cut date diff dirname du echo false file grep head jq ls nl pwd realpath rg sort stat tail test tr tree true uniq wc which'.split(
+  'basename cat cd comm cut date diff dirname du echo false file grep head jq ls nl pwd realpath rg stat tail test tr tree true uniq wc which'.split(
     ' '
   )
 );
@@ -22,43 +22,39 @@ const GH = new Set([
 ]);
 /** Checks that write nothing but caches and build output. */
 const SCRIPTS = new Set(
-  'audit audit:domains audit:env check:not-shipped format:check gate lint outdated test test:tools typecheck why'.split(
+  'audit audit:domains audit:env check:not-shipped format:check gate lint outdated check:secrets check:unused test test:coverage test:tools typecheck why'.split(
     ' '
   )
 );
 
-const wordsProblem = (words) => {
-  const [program, ...rest] = words;
-  const [first = '', second = ''] = rest;
-  if (PROGRAMS.has(program)) {
-    // `sort -o file` writes, the only such option among these.
-    return program === 'sort' &&
-      rest.some((word) => /^(-\w*o|--output)/.test(word))
-      ? '`sort -o` writes a file'
-      : null;
-  }
-  if (program === 'git') {
-    if (!GIT.has(first)) {
-      return `\`git ${first}\` is not on the read-only list`;
+const notListed = (command) => `\`${command}\` is not on the read-only list`;
+const uses = (words, pattern) => words.some((word) => pattern.test(word));
+
+/** Programs that can also write, and the forms of them that do not. */
+const RULES = {
+  gh: ([group, verb]) =>
+    GH.has(`${group} ${verb}`) ? null : notListed(`gh ${group} ${verb}`),
+  git: ([verb, ...rest]) => {
+    if (!GIT.has(verb)) {
+      return notListed(`git ${verb}`);
     }
-    return rest.some((word) =>
-      /^(--output|--ext-diff|-O|--open-files)/.test(word)
-    )
+    return uses(rest, /^(?:--output|--ext-diff|-O|--open-files)/)
       ? 'that git option writes a file or runs a program'
       : null;
-  }
-  if (program === 'gh') {
-    return GH.has(`${first} ${second}`)
+  },
+  pnpm: (rest) =>
+    SCRIPTS.has(rest[0]) && !uses(rest, /^--?(?:fix|write|update|u)$/)
       ? null
-      : `\`gh ${first} ${second}\` is not on the read-only list`;
+      : notListed(`pnpm ${rest.join(' ')}`),
+  sort: (rest) =>
+    uses(rest, /^(?:-\w*o|--output)/) ? '`sort -o` writes a file' : null,
+};
+
+const wordsProblem = ([program, ...rest]) => {
+  if (Object.hasOwn(RULES, program)) {
+    return RULES[program](rest);
   }
-  if (program === 'pnpm') {
-    const extra = rest.some((word) => /^--?(fix|write|update|u)$/.test(word));
-    return SCRIPTS.has(first) && !extra
-      ? null
-      : `\`pnpm ${rest.join(' ')}\` is not on the read-only list`;
-  }
-  return `\`${program}\` is not on the read-only list`;
+  return PROGRAMS.has(program) ? null : notListed(program);
 };
 
 /**

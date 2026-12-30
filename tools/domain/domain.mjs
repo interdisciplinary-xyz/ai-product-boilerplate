@@ -13,7 +13,7 @@ import { sourceFiles } from '../lib/source-files.mjs';
 const TEMPLATE = fileURLToPath(new URL('./template', import.meta.url));
 /** Every other domain stands on these. */
 const CORE = ['account', 'shell', 'ui'];
-const KEBAB = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
+const KEBAB = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 
 const pascal = (kebab) =>
   kebab.replace(/(^|-)(\w)/g, (_, __, letter) => letter.toUpperCase());
@@ -77,13 +77,13 @@ const editor = (root) => {
 };
 
 /** One domain per line, the way Prettier leaves it. */
-const formatDomains = (domains) =>
-  `{\n${Object.entries(domains)
-    .map(
-      ([name, uses]) =>
-        `  "${name}": [${uses.map((use) => `"${use}"`).join(', ')}]`
-    )
-    .join(',\n')}\n}\n`;
+const formatDomains = (domains) => {
+  const lines = Object.entries(domains).map(([name, uses]) => {
+    const names = uses.map((use) => `"${use}"`).join(', ');
+    return `  "${name}": [${names}]`;
+  });
+  return `{\n${lines.join(',\n')}\n}\n`;
+};
 
 const sortKeys = (object) =>
   Object.fromEntries(

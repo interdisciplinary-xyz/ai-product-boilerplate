@@ -9,7 +9,7 @@ export const __PLURAL___GRAPHQL: GraphqlModule = {
   documents: Object.values(documents),
   mutations: {
     create__Single__: (_, input) => create__Single__(input),
-    delete__Single__: (_, { id }) => delete__Single__(id),
+    delete__Single__: (_, input) => delete__Single__(input),
   },
   typeDefs: `
     extend type Mutation {

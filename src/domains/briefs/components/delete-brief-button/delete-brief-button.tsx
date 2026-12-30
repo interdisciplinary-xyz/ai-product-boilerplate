@@ -13,7 +13,7 @@ export const DeleteBriefButton = ({ id }: DeleteBriefButtonProps) => {
   const router = useRouter();
   const { pending, problem, submit } = useSubmit();
   return (
-    <div className='grid gap-3 justify-items-start'>
+    <div className='grid justify-items-start gap-3'>
       <Button
         onClick={() =>
           submit(

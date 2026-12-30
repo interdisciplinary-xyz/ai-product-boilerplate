@@ -8,7 +8,7 @@ import { isClosedRoute } from '@/lib/routes/closed-routes';
 const withLocale = createIntlMiddleware(routing);
 
 /** Paths without a locale: Payload, GraphQL and the health check. */
-const UNLOCALIZED = /^\/(admin|api|graphql|health)(\/|$)/;
+const UNLOCALIZED = /^\/(?:admin|api|graphql|health)(?:\/|$)/;
 
 /**
  * Three jobs: the CSP nonce, the locale, and closing Payload routes nobody

@@ -7,15 +7,17 @@ description: Prove that a change works before calling it done, committing it or 
 
 ## Always
 
-`pnpm gate`: format, lint, types, domain rules, env, unit tests, tool tests. The
-pre-push hook runs it too.
+`pnpm gate`: format, lint, types, unused code, secrets, domain rules, env, unit
+tests, tool tests. The pre-push hook runs it too. `docs/engineering/quality.md`
+says what each tool is for.
 
 ## Also, by what changed
 
 | Changed                                      | Run                                                    |
 | -------------------------------------------- | ------------------------------------------------------ |
 | A screen, an action, a collection, messages  | Use it in `pnpm dev`, then `pnpm test:e2e`             |
-| `src/lib`, `src/proxy.ts`, any config        | `pnpm build && pnpm test:e2e`                          |
+| `src/lib`, `src/payload`                     | `pnpm test:coverage`, `pnpm build && pnpm test:e2e`    |
+| `src/proxy.ts`, any config                   | `pnpm build && pnpm test:e2e`                          |
 | Dependencies                                 | `pnpm build && pnpm test:e2e && pnpm audit`            |
 | Devtools, anything imported by a client file | `pnpm build && pnpm check:not-shipped`                 |
 | A collection's fields                        | `pnpm generate:types`, and commit the result           |

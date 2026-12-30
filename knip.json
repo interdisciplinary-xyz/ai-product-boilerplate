@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "e2e/support/*.ts",
+    ".claude/hooks/*.mjs",
+    "tools/**/index.mjs",
+    "tools/vitest/*.ts",
+    "scripts/*/index.ts"
+  ],
+  "project": ["**/*.{ts,tsx,mjs}"],
+  "ignoreExportsUsedInFile": true
+}

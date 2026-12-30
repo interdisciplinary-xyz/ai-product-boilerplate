@@ -1,10 +1,16 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import type { FormEvent } from 'react';
+import type { SubmitEvent } from 'react';
 
 import { APP_HOME } from '@/config/navigation';
-import { Button, FormError, TextField, useSubmit } from '@/domains/ui';
+import {
+  Button,
+  FormError,
+  formText,
+  TextField,
+  useSubmit,
+} from '@/domains/ui';
 import { Link, useRouter } from '@/i18n/navigation';
 
 import { PASSWORD_MIN } from '../../model/credentials';
@@ -15,15 +21,15 @@ export const SignUpForm = () => {
   const router = useRouter();
   const { pending, problem, submit } = useSubmit();
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     void submit(
       () =>
         requestSignUp({
-          email: String(form.get('email')),
-          name: String(form.get('name')),
-          password: String(form.get('password')),
+          email: formText(form, 'email'),
+          name: formText(form, 'name'),
+          password: formText(form, 'password'),
         }),
       () => {
         router.push(APP_HOME);
