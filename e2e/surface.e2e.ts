@@ -20,7 +20,11 @@ test('pages load with no CSP violation and no console error', async ({
   await signUp(page);
   for (const path of ['/', '/pl', ...SIGNED_IN]) {
     await page.goto(path);
-    await page.waitForLoadState('networkidle');
+    // The menu works only once React runs, so by then every script has loaded.
+    await expect(
+      page.getByRole('navigation', { name: /language|język/i })
+    ).toBeVisible();
+    await page.waitForFunction(() => document.readyState === 'complete');
   }
   expect(problems).toEqual([]);
 });

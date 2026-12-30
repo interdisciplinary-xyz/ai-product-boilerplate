@@ -15,6 +15,7 @@ export type ActionResult<T extends object = object> =
  */
 export const runAction = async <T extends object = object>(
   operation: string,
+  // eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- an action with nothing to add returns nothing
   work: () => Promise<T | void>
 ): Promise<ActionResult<T>> => {
   try {

@@ -15,11 +15,14 @@ import { reportError } from '@/lib/errors/report-error';
 import { operationName, type TransportCode } from './protocol';
 
 /**
- * `any` for the arguments: GraphQL has already checked them against
- * `typeDefs`, which TypeScript cannot see. Actions parse them again with zod.
+ * The arguments are `unknown`: GraphQL has checked them against `typeDefs`,
+ * which TypeScript cannot see. Actions parse them with zod.
  */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type Resolver = GraphQLFieldResolver<unknown, unknown, any>;
+export type Resolver = GraphQLFieldResolver<
+  unknown,
+  unknown,
+  Record<string, unknown>
+>;
 
 /** What a domain contributes: its documents, its types and its resolvers. */
 export type GraphqlModule = {

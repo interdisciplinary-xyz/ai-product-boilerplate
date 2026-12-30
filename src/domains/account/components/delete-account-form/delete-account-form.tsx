@@ -1,9 +1,15 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import type { FormEvent } from 'react';
+import type { SubmitEvent } from 'react';
 
-import { Button, FormError, TextField, useSubmit } from '@/domains/ui';
+import {
+  Button,
+  FormError,
+  formText,
+  TextField,
+  useSubmit,
+} from '@/domains/ui';
 import { useRouter } from '@/i18n/navigation';
 
 import { requestDeleteAccount } from '../../requests/account-requests';
@@ -13,11 +19,11 @@ export const DeleteAccountForm = () => {
   const router = useRouter();
   const { pending, problem, submit } = useSubmit();
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     void submit(
-      () => requestDeleteAccount({ password: String(form.get('password')) }),
+      () => requestDeleteAccount({ password: formText(form, 'password') }),
       () => {
         router.push('/');
         router.refresh();

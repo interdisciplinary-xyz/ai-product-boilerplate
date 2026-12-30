@@ -14,14 +14,14 @@ const flatten = (value: object, prefix = ''): Record<string, string> =>
     {}
   );
 
-const slots = (text: string) => (text.match(/\{\w+/g) ?? []).sort();
+const slots = (text: string) => new Set(text.match(/\{\w+/g));
 
 describe('messages', () => {
   const english = flatten(en);
   const polish = flatten(pl);
 
   it('has the same keys in every language', () => {
-    expect(Object.keys(polish).sort()).toEqual(Object.keys(english).sort());
+    expect(new Set(Object.keys(polish))).toEqual(new Set(Object.keys(english)));
   });
 
   it('has the same placeholders in every language', () => {
@@ -31,6 +31,6 @@ describe('messages', () => {
   });
 
   it('explains every refusal', () => {
-    expect(Object.keys(en.errors).sort()).toEqual([...REFUSAL_CODES].sort());
+    expect(new Set(Object.keys(en.errors))).toEqual(new Set(REFUSAL_CODES));
   });
 });

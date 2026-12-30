@@ -1,0 +1,4 @@
+rules:
+  cache-poisoning:
+    # It is about workflows that publish what they build. This one only tests.
+    ignore: [ci.yml]

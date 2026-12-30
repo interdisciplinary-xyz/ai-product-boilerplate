@@ -61,7 +61,9 @@ export const generate = async <T>(
       collection: 'ai-usage',
       data: { ...usage, operation: request.operation, owner: userId },
     }),
-  ]).catch((error) => reportError(error, { operation: 'recordAiUsage' }));
+  ]).catch((error: unknown) => {
+    reportError(error, { operation: 'recordAiUsage' });
+  });
 
   if (data === null) {
     throw new Error(

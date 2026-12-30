@@ -1,4 +1,4 @@
-import type { CollectionBeforeDeleteHook, CollectionSlug } from 'payload';
+import type { CollectionBeforeDeleteHook } from 'payload';
 
 /**
  * Deleting an account deletes everything it owns, whoever deletes it. It finds
@@ -15,7 +15,7 @@ export const deleteOwnedRows: CollectionBeforeDeleteHook = async ({
   );
   for (const { slug } of owned) {
     await req.payload.delete({
-      collection: slug as CollectionSlug,
+      collection: slug,
       req,
       where: { owner: { equals: id } },
     });

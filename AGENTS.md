@@ -9,6 +9,7 @@ GraphQL. One app, no monorepo.
 | ---------------------------------- | ------------------------------------------------------- |
 | `pnpm dev`                         | The app on port 3000. Needs MongoDB and `.env.local`    |
 | `pnpm gate`                        | Every check that needs no database. Run before a commit |
+| `pnpm test:coverage`               | Unit and integration tests, on a MongoDB of their own   |
 | `pnpm build`, then `pnpm test:e2e` | The browser tests, against the last build               |
 | `pnpm create:domain <plural>`      | A working feature area to start from                    |
 | `pnpm generate:types`              | After changing a collection                             |

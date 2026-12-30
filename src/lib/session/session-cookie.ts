@@ -7,18 +7,19 @@ import {
   type Payload,
 } from 'payload';
 
-type Cookie = ReturnType<typeof generatePayloadCookie<never>>;
+type Cookie = {
+  expires?: string;
+  httpOnly?: boolean;
+  name: string;
+  path?: string;
+  sameSite?: string;
+  secure?: boolean;
+  value?: string;
+};
 
-const write = async (cookie: Cookie | object) => {
-  const { expires, name, sameSite, value, ...rest } = cookie as {
-    expires?: string;
-    httpOnly?: boolean;
-    name: string;
-    path?: string;
-    sameSite?: string;
-    secure?: boolean;
-    value?: string;
-  };
+const write = async (cookie: unknown) => {
+  // Payload's own type is a string or an object, whatever was asked for.
+  const { expires, name, sameSite, value, ...rest } = cookie as Cookie;
   (await cookies()).set(name, value ?? '', {
     ...rest,
     expires: expires ? new Date(expires) : undefined,

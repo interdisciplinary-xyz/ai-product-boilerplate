@@ -47,7 +47,7 @@ describe('anthropicProvider', () => {
       data: { title: 'Reorder on time' },
       outcome: 'ok',
     });
-    const body = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
+    const body = JSON.parse(fetchMock.mock.calls[0]?.[1]?.body as string);
     expect(body.system).toBe(call.system);
     expect(body.messages[0].content).toContain('<user_text>');
     expect(body.output_config.format.type).toBe('json_schema');

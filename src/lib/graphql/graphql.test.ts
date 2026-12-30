@@ -13,7 +13,7 @@ const greetings: GraphqlModule = {
       throw new Error('E11000 at db.internal');
     },
   },
-  queries: { hello: (_, { name }) => `Hello ${name}` },
+  queries: { hello: (_, { name }) => `Hello ${String(name)}` },
   typeDefs: `
     extend type Query { hello(name: String!): String! }
     extend type Mutation { boom: Boolean }

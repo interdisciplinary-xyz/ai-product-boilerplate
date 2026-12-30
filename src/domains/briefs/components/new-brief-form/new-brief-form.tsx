@@ -1,9 +1,15 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import type { FormEvent } from 'react';
+import type { SubmitEvent } from 'react';
 
-import { Button, FormError, TextField, useSubmit } from '@/domains/ui';
+import {
+  Button,
+  FormError,
+  formText,
+  TextField,
+  useSubmit,
+} from '@/domains/ui';
 import { useRouter } from '@/i18n/navigation';
 
 import { NOTES } from '../../model/brief';
@@ -14,11 +20,11 @@ export const NewBriefForm = () => {
   const router = useRouter();
   const { pending, problem, submit } = useSubmit();
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     void submit(
-      () => requestCreateBrief({ notes: String(form.get('notes')) }),
+      () => requestCreateBrief({ notes: formText(form, 'notes') }),
       (answer) => {
         if (answer.ok) {
           router.push(`/briefs/${answer.id}`);

@@ -11,12 +11,15 @@ export const BRIEFS_GRAPHQL: GraphqlModule = {
   documents: Object.values(documents),
   mutations: {
     createBrief: (_, input) => createBrief(input),
-    deleteBrief: (_, { id }) => deleteBrief(id),
+    deleteBrief: (_, input) => deleteBrief(input),
   },
   queries: {
     briefs: async (_, { before }) => {
       const user = await currentUser();
-      return user ? loadBriefs(user.id, before) : null;
+      if (!user) {
+        return null;
+      }
+      return loadBriefs(user.id, typeof before === 'string' ? before : null);
     },
   },
   typeDefs: `

@@ -7,7 +7,7 @@ import { Refusal } from '@/lib/errors/refusal';
 import { payloadClient } from '@/lib/payload/client';
 import { requireUser } from '@/lib/session/session';
 
-import { create__Single__Schema } from '../model/__single__';
+import { create__Single__Schema, delete__Single__Schema } from '../model/__single__';
 
 export const create__Single__ = (input: unknown) =>
   runAction('create__Single__', async () => {
@@ -22,9 +22,10 @@ export const create__Single__ = (input: unknown) =>
     });
   });
 
-export const delete__Single__ = (id: string) =>
+export const delete__Single__ = (input: unknown) =>
   runAction('delete__Single__', async () => {
     const user = await requireUser();
+    const { id } = parseInput(delete__Single__Schema, input);
     const payload = await payloadClient();
     const { docs } = await payload.delete({
       collection: '__plural__',

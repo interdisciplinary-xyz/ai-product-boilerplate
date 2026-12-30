@@ -1,0 +1,5 @@
+# A hijacked release is usually found within days. Wait three before taking one.
+minimumReleaseAge: 4320
+# Our own packages need no waiting.
+minimumReleaseAgeExclude:
+  - '@interdisciplinary/*'

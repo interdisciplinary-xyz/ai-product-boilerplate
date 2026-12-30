@@ -50,7 +50,7 @@ export const Users: CollectionConfig = {
   ],
   hooks: {
     beforeDelete: [deleteOwnedRows],
-    beforeOperation: [
+    beforeValidate: [
       // Payload's "first user" route skips access control. On an empty
       // database it would hand a stranger an operator account.
       ({ operation, req }) => {

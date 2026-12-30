@@ -90,6 +90,7 @@ export const readCounter = async (
 export const ensureCounterExpiry = async (payload: Payload): Promise<void> => {
   await counters(payload).createIndex(
     { expiresAt: 1 },
-    { expireAfterSeconds: 0 }
+    { expireAfterSeconds: 0 },
+    undefined
   );
 };

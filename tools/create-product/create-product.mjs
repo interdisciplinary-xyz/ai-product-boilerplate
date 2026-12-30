@@ -94,6 +94,10 @@ export const createProduct = (root, target, { example, name, slug }) => {
     delete json.scripts['create:product'];
     return `${JSON.stringify(json, null, 2)}\n`;
   });
+  // It has no scope branch yet. The new-product skill says when to add one.
+  edit('.github/dependabot.yml', (text) =>
+    text.replace(/^ +(?:# The open scope|target-branch:).*\n/gm, '')
+  );
   edit('README.md', () => readme(name));
   edit('.claude/skills/new-product/SKILL.md', (text) =>
     text.replace(

@@ -16,7 +16,7 @@ const frontmatter = (file) => {
   const block = /^---\n([\s\S]*?)\n---/.exec(read(file))?.[1] ?? '';
   const fields = {};
   for (const [, name, inline, folded] of block.matchAll(
-    /^(\w+):(?: >-)?(?: (.*))?((?:\n {2,}.*)*)/gm
+    /^(\w+):(?: >-)?(?: (.*))?((?:\n {2}.*)*)/gm
   )) {
     fields[name] = inline || folded.trim().replace(/\s+/g, ' ');
   }
@@ -44,7 +44,7 @@ test('every agent meets the standard', () => {
     assert.ok(model, `${file}: name its model`);
     const text = read(file);
     assert.match(text, /Not verified/, file);
-    if (!/\b(Edit|Write)\b/.test(tools) && /\bBash\b/.test(tools)) {
+    if (!/\b(?:Edit|Write)\b/.test(tools) && /\bBash\b/.test(tools)) {
       assert.match(text, /read-only-bash\.mjs/, `${file}: needs the hook`);
     }
   }
@@ -59,7 +59,7 @@ test('every skill meets the standard', () => {
 });
 
 test('every path that is named exists', () => {
-  const roots = /^(\.claude|\.github|docs|e2e|scripts|src|tools)\//;
+  const roots = /^(?:\.claude|\.github|docs|e2e|scripts|src|tools)\//;
   for (const file of documents) {
     const text = read(file);
     const named = [...text.matchAll(/`([^`\s]+)`/g)].map((match) => match[1]);

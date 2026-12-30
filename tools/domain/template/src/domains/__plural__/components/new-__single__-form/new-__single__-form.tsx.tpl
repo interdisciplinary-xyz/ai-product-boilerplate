@@ -1,9 +1,15 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import type { FormEvent } from 'react';
+import type { SubmitEvent } from 'react';
 
-import { Button, FormError, TextField, useSubmit } from '@/domains/ui';
+import {
+  Button,
+  FormError,
+  formText,
+  TextField,
+  useSubmit,
+} from '@/domains/ui';
 import { useRouter } from '@/i18n/navigation';
 
 import { TITLE_MAX } from '../../model/__single__';
@@ -14,10 +20,10 @@ export const New__Single__Form = () => {
   const router = useRouter();
   const { pending, problem, reset, submit } = useSubmit();
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
-    const title = String(new FormData(form).get('title'));
+    const title = formText(new FormData(form), 'title');
     void submit(
       () => requestCreate__Single__({ title }),
       () => {

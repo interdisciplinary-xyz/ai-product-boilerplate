@@ -9,7 +9,11 @@ import { payloadClient } from '@/lib/payload/client';
 import { requireUser } from '@/lib/session/session';
 
 import { loadBrief } from '../data/load-briefs';
-import { briefContentSchema, createBriefSchema } from '../model/brief';
+import {
+  briefContentSchema,
+  createBriefSchema,
+  deleteBriefSchema,
+} from '../model/brief';
 import { BRIEF_SYSTEM, mockBrief } from '../model/prompt';
 
 /** The order every action keeps: who, what, how often, then the work. */
@@ -34,9 +38,10 @@ export const createBrief = (input: unknown) =>
     return { id };
   });
 
-export const deleteBrief = (id: string) =>
+export const deleteBrief = (input: unknown) =>
   runAction('deleteBrief', async () => {
     const user = await requireUser();
+    const { id } = parseInput(deleteBriefSchema, input);
     const brief = await loadBrief(user.id, id);
     if (!brief) {
       throw new Refusal('NOT_FOUND');

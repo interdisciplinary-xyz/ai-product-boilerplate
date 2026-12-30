@@ -30,7 +30,8 @@ briefs/
   server.ts     what others may import on the server
 ```
 
-A folder appears when it has something in it.
+A folder appears when it has something in it. A domain needs `index.ts` or
+`server.ts`, not both.
 
 ## The rules
 
@@ -66,4 +67,4 @@ A read for the first render skips all of this: the page calls a loader.
 | Counters in MongoDB                | Rate limits and budgets hold across server instances with no extra service. For heavy traffic, move `src/lib/counters` to Redis       |
 | Every page is dynamic              | A strict CSP needs a fresh nonce for each response. For a large public site, give the marketing pages their own policy and cache them |
 | Budget reserved before the call    | Check-then-add lets parallel requests all pass                                                                                        |
-| TypeScript 5.9, ESLint 9, Vitest 4 | One major behind, until typescript-eslint, the ESLint plugins and Payload are known to work with the next                             |
+| TypeScript 5.9, Vitest 4           | One major behind, until Payload and the rest are known to work with the next                                                          |

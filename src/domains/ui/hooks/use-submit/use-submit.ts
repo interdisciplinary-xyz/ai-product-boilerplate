@@ -46,5 +46,12 @@ export const useSubmit = () => {
     setPending(false);
   };
 
-  return { pending, problem, reset: () => setPending(false), submit };
+  return {
+    pending,
+    problem,
+    reset: () => {
+      setPending(false);
+    },
+    submit,
+  };
 };
